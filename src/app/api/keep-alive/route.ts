@@ -1,13 +1,14 @@
 /**
  * API Route para mantener activo el proyecto de Supabase.
- * GET /api/keep-alive — hace una consulta mínima a la BD para registrar actividad
- * y evitar que Supabase pause el proyecto (plan gratuito) por inactividad.
+ * GET /api/keep-alive — lee datos reales y escribe en la tabla keep_alive
+ * (función keep_alive_ping, ver supabase-keep-alive.sql) para registrar actividad
+ * y reducir el riesgo de que Supabase pause el proyecto (plan gratuito).
  *
- * Se invoca automáticamente mediante un Vercel Cron (ver vercel.json).
+ * Se invoca a diario mediante un Vercel Cron (ver vercel.json).
  * Si CRON_SECRET está configurado, exige el header Authorization: Bearer <CRON_SECRET>.
  */
 
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createPublicSupabaseClient } from '@/lib/supabase/public'
 import { NextRequest, NextResponse } from 'next/server'
 
 // Evita el cacheo: debe ejecutarse en cada invocación del cron.
@@ -23,26 +24,30 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  const ts = new Date().toISOString()
+
   try {
-    const supabase = createServerSupabaseClient()
+    const supabase = createPublicSupabaseClient()
 
-    // Consulta mínima: solo cuenta filas, no trae datos. Suficiente para marcar actividad.
-    const { error } = await supabase
-      .from('perfil')
-      .select('id', { count: 'exact', head: true })
+    // Lectura real de filas (no solo un conteo)
+    const read = await supabase.from('experiencias').select('id, cargo').limit(5)
+    // Escritura real en la base de datos
+    const write = await supabase.rpc('keep_alive_ping')
 
-    if (error) {
-      return NextResponse.json(
-        { ok: false, error: error.message, ts: new Date().toISOString() },
-        { status: 500 }
-      )
+    const errors = [
+      read.error && `lectura: ${read.error.message}`,
+      write.error && `escritura: ${write.error.message}`,
+    ].filter(Boolean)
+
+    if (errors.length > 0) {
+      console.error('keep-alive con errores:', errors)
+      return NextResponse.json({ ok: false, errors, ts }, { status: 500 })
     }
 
-    return NextResponse.json({ ok: true, ts: new Date().toISOString() })
+    return NextResponse.json({ ok: true, rows: read.data?.length ?? 0, last_ping: write.data, ts })
   } catch (e) {
-    return NextResponse.json(
-      { ok: false, error: e instanceof Error ? e.message : 'unknown', ts: new Date().toISOString() },
-      { status: 500 }
-    )
+    const error = e instanceof Error ? e.message : 'unknown'
+    console.error('keep-alive falló:', error)
+    return NextResponse.json({ ok: false, error, ts }, { status: 500 })
   }
 }

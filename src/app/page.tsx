@@ -3,16 +3,19 @@
  * Muestra la información profesional y un botón para descargar el CV en PDF.
  */
 
-import { getCvData } from '@/lib/data'
+import { getPublicCvData } from '@/lib/data'
 import { Phone, Mail, Briefcase, GraduationCap, Award, CheckCircle } from 'lucide-react'
 import { DownloadButton } from '@/components/DownloadButton'
 import { TrackVisit } from '@/components/TrackVisit'
 
-export default async function HomePage() {
-  const cvData = await getCvData()
+// Consultar Supabase en cada visita (sin cookies, Next la generaría solo al hacer build).
+export const dynamic = 'force-dynamic'
 
-  // Si no hay datos (Supabase no configurado), mostrar placeholder
-  if (!cvData.perfil) {
+export default async function HomePage() {
+  const { data: cvData } = await getPublicCvData()
+
+  // Sin datos de Supabase ni copia local: mostrar placeholder
+  if (!cvData?.perfil) {
     return (
       <main className="min-h-screen flex items-center justify-center p-8">
         <div className="text-center max-w-md">
