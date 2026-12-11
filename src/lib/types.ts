@@ -44,6 +44,8 @@ export interface Educacion {
   archivo_url: string | null
   archivo_tachado_url: string | null
   tipo: string
+  /** Horas de capacitación (solo cursos). Null si el certificado no las indica. */
+  horas?: number | null
   orden: number
   visible: boolean
   created_at: string

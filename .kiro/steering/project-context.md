@@ -161,7 +161,23 @@ src/
 
 ---
 
+## Historial de Desarrollo (Diciembre 2026)
+
+1. Diagnóstico: Supabase (plan gratuito) pausa el proyecto por inactividad; la web mostraba "Configura Supabase" y el login fallaba.
+2. Feat: `/api/keep-alive` diario (vercel.json, 11:00 UTC) con lectura real + escritura vía función `keep_alive_ping()` (supabase-keep-alive.sql). La tabla `keep_alive` guarda `last_ping` y `pings`.
+3. Feat: la página pública usa `src/lib/cv-snapshot.json` (y `public/cv-snapshot-foto.jpg`) si Supabase no responde. Regenerar con `npm run snapshot` y subir tras editar el CV.
+4. Feat: horas de capacitación en cursos (columna `educacion.horas`, supabase-horas.sql): admin, PDF y página pública muestran horas por curso y total.
+
+---
+
 ## Pendientes Conocidos
+
+- **RECORDAR AL USUARIO — cursos sin horas:** pedir a David las horas de estos cursos para registrarlas desde el admin (Educación → editar):
+  - Curso AWS DigiTech (AWS) — el certificado no indica horas (18-22 abril 2022)
+  - Curso de Especialización de Scrum (ISIL) — sin certificado subido
+  - Curso Implementación del Modelo de Gestión Documental (Makers tics) — sin certificado subido
+- **Certificado ACIST (Office) con datos personales:** la página 2 muestra DNI y fecha/lugar de nacimiento; sugerir subir solo la página 1.
+- **Verificar cron keep-alive:** confirmar en Vercel (Logs, User Agent `vercel-cron/1.0`) y en Supabase (`keep_alive.pings`) que se ejecuta a diario.
 
 - **Tabla visitas:** El usuario debe ejecutar el SQL en Supabase Dashboard (si no lo ha hecho, analytics no registra datos)
 - **WhatsApp cache:** La preview puede tardar horas en actualizarse. Usar facebook.com/tools/debug/ para forzar refresh.

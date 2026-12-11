@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:47:26.238Z",
+  "generatedAt": "2026-12-11T20:32:17.366Z",
   "data": {
     "perfil": {
       "id": "d5d48e59-3bbd-447d-826a-a97337df0d82",
@@ -428,7 +428,8 @@
         "created_at": "2026-07-09T22:20:17.663309+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/29c355c6-1b43-40f9-9a2e-8bfaa3e77238_1784073888768.pdf",
         "tipo": "grado",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": null
       },
       {
         "id": "89f9dc0d-d381-4c04-9a77-b1e2efcc7580",
@@ -441,7 +442,8 @@
         "created_at": "2026-07-09T22:20:17.663309+00:00",
         "archivo_url": null,
         "tipo": "grado",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": null
       },
       {
         "id": "f3bb5952-45e9-4b26-a6a4-17d55051036b",
@@ -454,7 +456,8 @@
         "created_at": "2026-07-13T23:08:31.439222+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/f3bb5952-45e9-4b26-a6a4-17d55051036b_1784075961555.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 24
       },
       {
         "id": "5573825b-7043-4222-9e84-106d94d70417",
@@ -467,7 +470,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/5573825b-7043-4222-9e84-106d94d70417_1784061913267.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 8
       },
       {
         "id": "a009330a-0dd1-452c-8c4d-7ca00aa69d09",
@@ -480,7 +484,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/a009330a-0dd1-452c-8c4d-7ca00aa69d09_1784061922929.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 16
       },
       {
         "id": "b406154b-6d15-4a40-95fa-0f475ee73e51",
@@ -493,7 +498,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/b406154b-6d15-4a40-95fa-0f475ee73e51_1784065408783.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 280
       },
       {
         "id": "b1a709f5-b896-4621-8ad1-1282f84c0210",
@@ -506,7 +512,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/b1a709f5-b896-4621-8ad1-1282f84c0210_1784061282729.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 24
       },
       {
         "id": "c8ba0733-155e-431d-aec3-6c71e5edfccd",
@@ -519,7 +526,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/c8ba0733-155e-431d-aec3-6c71e5edfccd_1784076513532.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": null
       },
       {
         "id": "51d68bca-3277-49ea-9cbe-fccde8c7b0c8",
@@ -532,7 +540,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/51d68bca-3277-49ea-9cbe-fccde8c7b0c8_1784060827691.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 16
       },
       {
         "id": "0daab628-f130-42b4-9288-10c7432b25b2",
@@ -545,7 +554,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/0daab628-f130-42b4-9288-10c7432b25b2_1784061937219.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 24
       },
       {
         "id": "5665c2df-2ac8-4394-8dbe-ca0887c1c208",
@@ -558,7 +568,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/5665c2df-2ac8-4394-8dbe-ca0887c1c208_1784061039336.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 240
       },
       {
         "id": "364b182c-1d85-4a8a-b6be-31ac3abfd328",
@@ -571,7 +582,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/364b182c-1d85-4a8a-b6be-31ac3abfd328_1784061121186.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 240
       },
       {
         "id": "06d14d49-69e2-46f8-8d29-042685ba3366",
@@ -584,7 +596,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/06d14d49-69e2-46f8-8d29-042685ba3366_1784061206738.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 36
       },
       {
         "id": "539daf7f-5e4e-4163-a8c2-ae8ddb845b7f",
@@ -597,7 +610,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": null,
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": null
       },
       {
         "id": "6ba343ee-acc1-41c5-b6a9-8f140ecac61a",
@@ -610,7 +624,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": null,
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": null
       },
       {
         "id": "b37c3cc5-7d9a-4597-9f63-20e7575c3572",
@@ -623,7 +638,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/b37c3cc5-7d9a-4597-9f63-20e7575c3572_1784062043003.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 21
       },
       {
         "id": "97bcbcc7-6791-4ec1-ba6e-473336c4d373",
@@ -634,9 +650,10 @@
         "orden": 23,
         "visible": true,
         "created_at": "2026-07-14T16:59:49.055582+00:00",
-        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/97bcbcc7-6791-4ec1-ba6e-473336c4d373_1784048898585.pdf",
+        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/97bcbcc7-6791-4ec1-ba6e-473336c4d373_1796946693184.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 24
       },
       {
         "id": "416c630f-eb92-4b1c-9d03-2cc3e8b743a6",
@@ -649,46 +666,8 @@
         "created_at": "2026-07-14T20:08:33.476544+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/416c630f-eb92-4b1c-9d03-2cc3e8b743a6_1784059746916.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
-      },
-      {
-        "id": "c50ac818-cd94-47f6-b5cc-72e14be62940",
-        "institucion": "ACIST PERU",
-        "titulo": "Microsoft Office 2026 Avanzado",
-        "fecha_inicio": "Marzo 2028",
-        "fecha_fin": "",
-        "orden": 25,
-        "visible": true,
-        "created_at": "2026-07-14T21:41:18.083556+00:00",
-        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/c50ac818-cd94-47f6-b5cc-72e14be62940_1784065313965.pdf",
-        "tipo": "curso",
-        "archivo_tachado_url": null
-      },
-      {
-        "id": "116f4096-af40-408b-88eb-4257f9712a83",
-        "institucion": "USIL",
-        "titulo": "Diplomado en Gestion de Proyectos",
-        "fecha_inicio": "Mayo 2014",
-        "fecha_fin": "",
-        "orden": 26,
-        "visible": true,
-        "created_at": "2026-07-14T16:31:57.817153+00:00",
-        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/116f4096-af40-408b-88eb-4257f9712a83_1784048108408.pdf",
-        "tipo": "curso",
-        "archivo_tachado_url": null
-      },
-      {
-        "id": "33cee669-7ed7-4ab2-b9fa-c41923fb382c",
-        "institucion": "OECE",
-        "titulo": "Gestión de las Contrataciones Publicas -PEGC",
-        "fecha_inicio": "Enero 2026",
-        "fecha_fin": "",
-        "orden": 26,
-        "visible": true,
-        "created_at": "2026-07-14T20:00:24.343532+00:00",
-        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/33cee669-7ed7-4ab2-b9fa-c41923fb382c_1784059252876.pdf",
-        "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 96
       },
       {
         "id": "d00d89e6-fc8d-463a-b2d7-3e0a85f5dd1d",
@@ -701,7 +680,50 @@
         "created_at": "2026-07-09T22:20:17.663309+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/d00d89e6-fc8d-463a-b2d7-3e0a85f5dd1d_1784074216213.pdf",
         "tipo": "grado",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": null
+      },
+      {
+        "id": "116f4096-af40-408b-88eb-4257f9712a83",
+        "institucion": "USIL",
+        "titulo": "Diplomado en Gestion de Proyectos",
+        "fecha_inicio": "Mayo 2014",
+        "fecha_fin": "",
+        "orden": 26,
+        "visible": true,
+        "created_at": "2026-07-14T16:31:57.817153+00:00",
+        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/116f4096-af40-408b-88eb-4257f9712a83_1784048108408.pdf",
+        "tipo": "curso",
+        "archivo_tachado_url": null,
+        "horas": 264
+      },
+      {
+        "id": "33cee669-7ed7-4ab2-b9fa-c41923fb382c",
+        "institucion": "OECE",
+        "titulo": "Gestión de las Contrataciones Publicas -PEGC",
+        "fecha_inicio": "Enero 2026",
+        "fecha_fin": "",
+        "orden": 26,
+        "visible": true,
+        "created_at": "2026-07-14T20:00:24.343532+00:00",
+        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/33cee669-7ed7-4ab2-b9fa-c41923fb382c_1784059252876.pdf",
+        "tipo": "curso",
+        "archivo_tachado_url": null,
+        "horas": 40
+      },
+      {
+        "id": "c50ac818-cd94-47f6-b5cc-72e14be62940",
+        "institucion": "ACIST PERU",
+        "titulo": "Microsoft Office 2016 Avanzado",
+        "fecha_inicio": "Marzo 2018",
+        "fecha_fin": "",
+        "orden": 27,
+        "visible": true,
+        "created_at": "2026-07-14T21:41:18.083556+00:00",
+        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/c50ac818-cd94-47f6-b5cc-72e14be62940_1784065313965.pdf",
+        "tipo": "curso",
+        "archivo_tachado_url": null,
+        "horas": 210
       },
       {
         "id": "ef262d26-c29b-4626-af5a-c4bf49f94e8f",
@@ -714,7 +736,22 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/ef262d26-c29b-4626-af5a-c4bf49f94e8f_1784048074495.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 252
+      },
+      {
+        "id": "9bbe682c-3ff5-454e-aa44-298f6682d09a",
+        "institucion": "capacitateparaelempleo.org",
+        "titulo": "Fundamentos de inteligencia artificial",
+        "fecha_inicio": "Octubre 2026",
+        "fecha_fin": "",
+        "orden": 27,
+        "visible": true,
+        "created_at": "2026-12-10T23:54:25.775253+00:00",
+        "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/9bbe682c-3ff5-454e-aa44-298f6682d09a_1796946783746.pdf",
+        "tipo": "curso",
+        "archivo_tachado_url": null,
+        "horas": 67
       },
       {
         "id": "d89ab20b-c7d2-424b-a5b1-ec9516b82026",
@@ -727,7 +764,8 @@
         "created_at": "2026-07-14T16:31:57.817153+00:00",
         "archivo_url": "https://ggdnqnmdrszrbkiwbkik.supabase.co/storage/v1/object/public/archivos/educacion/d89ab20b-c7d2-424b-a5b1-ec9516b82026_1784047081312.pdf",
         "tipo": "curso",
-        "archivo_tachado_url": null
+        "archivo_tachado_url": null,
+        "horas": 120
       }
     ],
     "certificaciones": [

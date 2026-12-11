@@ -7,6 +7,7 @@ import { getPublicCvData } from '@/lib/data'
 import { Phone, Mail, Briefcase, GraduationCap, Award, CheckCircle } from 'lucide-react'
 import { DownloadButton } from '@/components/DownloadButton'
 import { TrackVisit } from '@/components/TrackVisit'
+import { totalHorasCursos, formatHoras } from '@/lib/horas'
 
 // Consultar Supabase en cada visita (sin cookies, Next la generaría solo al hacer build).
 export const dynamic = 'force-dynamic'
@@ -256,13 +257,25 @@ export default async function HomePage() {
         {/* Educación */}
         {educacion.length > 0 && (
           <section>
-            <h2 className="text-xl font-bold text-[#1B4F72] mb-4 flex items-center gap-2">
+            <h2 className={`text-xl font-bold text-[#1B4F72] flex items-center gap-2 ${totalHorasCursos(educacion) > 0 ? 'mb-1' : 'mb-4'}`}>
               <GraduationCap size={22} /> Educación
             </h2>
+            {totalHorasCursos(educacion) > 0 && (
+              <p className="text-sm text-gray-500 mb-4">
+                Capacitación: {formatHoras(totalHorasCursos(educacion))} horas en cursos y diplomados
+              </p>
+            )}
             <div className="space-y-3">
               {educacion.map((edu) => (
                 <div key={edu.id} className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                  <p className="font-medium text-gray-800">{edu.titulo}</p>
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="font-medium text-gray-800">{edu.titulo}</p>
+                    {edu.tipo === 'curso' && edu.horas ? (
+                      <span className="text-xs text-[#1B4F72] bg-blue-50 px-2 py-0.5 rounded flex-shrink-0">
+                        {formatHoras(edu.horas)} h
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="text-sm text-gray-500">{edu.institucion} | {edu.fecha_fin}</p>
                 </div>
               ))}

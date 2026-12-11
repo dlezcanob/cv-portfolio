@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Educacion } from '@/lib/types'
 import { Plus, Trash2, Edit2, Eye, EyeOff, Save, X, Upload, FileText } from 'lucide-react'
+import { totalHorasCursos, formatHoras } from '@/lib/horas'
 
 export default function EducacionPage() {
   const [items, setItems] = useState<Educacion[]>([])
@@ -19,6 +20,7 @@ export default function EducacionPage() {
     fecha_inicio: '',
     fecha_fin: '',
     tipo: 'grado',
+    horas: '',
   })
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export default function EducacionPage() {
   }
 
   function resetForm() {
-    setForm({ institucion: '', titulo: '', fecha_inicio: '', fecha_fin: '', tipo: 'grado' })
+    setForm({ institucion: '', titulo: '', fecha_inicio: '', fecha_fin: '', tipo: 'grado', horas: '' })
     setEditingId(null)
     setShowForm(false)
   }
@@ -48,6 +50,7 @@ export default function EducacionPage() {
       fecha_inicio: item.fecha_inicio,
       fecha_fin: item.fecha_fin,
       tipo: (item as Educacion & { tipo?: string }).tipo || 'grado',
+      horas: item.horas ? String(item.horas) : '',
     })
     setEditingId(item.id)
     setShowForm(true)
@@ -55,7 +58,8 @@ export default function EducacionPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const record = { ...form, orden: items.length }
+    const horas = form.tipo === 'curso' ? parseInt(form.horas, 10) : NaN
+    const record = { ...form, horas: horas > 0 ? horas : null, orden: items.length }
 
     if (editingId) {
       await supabase.from('educacion').update(record).eq('id', editingId)
@@ -144,6 +148,12 @@ export default function EducacionPage() {
               <input type="text" value={form.fecha_fin} onChange={(e) => setForm({ ...form, fecha_fin: e.target.value })} placeholder="Actualidad o dejar vacio" className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-[#1B4F72] focus:outline-none" />
             </div>
           </div>
+          {form.tipo === 'curso' && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Horas de capacitacion (segun certificado)</label>
+              <input type="number" min={1} step={1} value={form.horas} onChange={(e) => setForm({ ...form, horas: e.target.value })} placeholder="Ej. 67 (dejar vacio si el certificado no lo indica)" className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-[#1B4F72] focus:outline-none" />
+            </div>
+          )}
           <div className="flex gap-3">
             <button type="submit" className="flex items-center gap-2 bg-[#1B4F72] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#2E86C1] min-h-[44px]">
               <Save size={16} /> {editingId ? 'Actualizar' : 'Guardar'}
@@ -198,7 +208,13 @@ export default function EducacionPage() {
       {/* Cursos y Diplomados */}
       {cursos.length > 0 && (
         <div>
-          <h2 className="text-lg font-bold text-gray-700 mb-3">Cursos y Diplomados</h2>
+          <h2 className="text-lg font-bold text-gray-700 mb-1">Cursos y Diplomados</h2>
+          <p className="text-sm text-gray-500 mb-3">
+            Total: {formatHoras(totalHorasCursos(cursos.filter((c) => c.visible)))} horas de capacitacion (cursos visibles)
+            {cursos.some((c) => !c.horas) && (
+              <span className="text-orange-600"> · {cursos.filter((c) => !c.horas).length} sin horas registradas</span>
+            )}
+          </p>
           <div className="space-y-2">
             {cursos.map((item) => (
               <div key={item.id} className={`bg-white border rounded-lg p-3 shadow-sm ${!item.visible ? 'opacity-50 border-dashed' : 'border-gray-200'}`}>
@@ -207,6 +223,9 @@ export default function EducacionPage() {
                     <span className="text-xs text-gray-500 w-28 flex-shrink-0">{item.fecha_inicio}</span>
                     <span className="text-xs text-[#2E86C1] w-36 flex-shrink-0">{item.institucion}</span>
                     <span className="text-sm font-medium text-gray-800">{item.titulo}</span>
+                    {item.horas
+                      ? <span className="text-xs text-[#1B4F72] bg-blue-50 px-2 py-0.5 rounded flex-shrink-0">{formatHoras(item.horas)} h</span>
+                      : <span className="text-xs text-orange-600 bg-orange-50 px-2 py-0.5 rounded flex-shrink-0">Sin horas</span>}
                     {item.archivo_url && <span className="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded">Sustento</span>}
                   </div>
                   <div className="flex items-center gap-1">

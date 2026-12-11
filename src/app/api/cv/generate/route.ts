@@ -4,6 +4,7 @@ export const maxDuration = 60;
 import { NextRequest, NextResponse } from 'next/server';
 import { PDFDocument, rgb, degrees, StandardFonts, PDFPage, PDFFont } from 'pdf-lib';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { totalHorasCursos, formatHoras } from '@/lib/horas';
 
 const BLUE = rgb(0.267, 0.447, 0.769);
 const BLACK = rgb(0, 0, 0);
@@ -294,12 +295,22 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         const parseFecha = (d: string) => { const p = d.split(' '); return parseInt(p[1]) * 12 + (meses[p[0]] || 0); };
         const cursosSorted = [...cursos].sort((a, b) => parseFecha(b.fecha_inicio) - parseFecha(a.fecha_inicio));
         ctx.y -= 6;
+        const totalHoras = totalHorasCursos(cursos);
+        if (totalHoras > 0) {
+          checkNewPage(ctx, 18);
+          drawText(ctx, `Cursos y diplomados: ${formatHoras(totalHoras)} horas de capacitación`, { size: 10, font: fontBold });
+          ctx.y -= 4;
+        }
         for (const cur of cursosSorted) {
 
           checkNewPage(ctx, 14);
           ctx.page.drawText(cur.fecha_inicio, { x: MARGIN_LEFT, y: ctx.y, size: 9, font, color: BLACK });
           ctx.page.drawText(cur.institucion, { x: MARGIN_LEFT + 100, y: ctx.y, size: 9, font, color: BLACK });
           ctx.page.drawText(cur.titulo, { x: MARGIN_LEFT + 240, y: ctx.y, size: 9, font: fontBold, color: BLACK });
+          if (cur.horas) {
+            const tituloW = fontBold.widthOfTextAtSize(cur.titulo, 9);
+            ctx.page.drawText(`(${formatHoras(cur.horas)} h)`, { x: MARGIN_LEFT + 240 + tituloW + 4, y: ctx.y, size: 9, font, color: GRAY });
+          }
           ctx.y -= 13;
         }
       }
