@@ -303,15 +303,36 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         }
         for (const cur of cursosSorted) {
 
-          checkNewPage(ctx, 14);
+          // Título en su columna, partido en varias líneas si no cabe; horas al final
+          const tituloX = MARGIN_LEFT + 240;
+          const tituloMaxW = CONTENT_WIDTH - 240;
+          const lineas: string[] = [];
+          for (const palabra of String(cur.titulo).trim().split(/\s+/)) {
+            const prueba = lineas.length ? lineas[lineas.length - 1] + ' ' + palabra : palabra;
+            if (lineas.length && fontBold.widthOfTextAtSize(prueba, 9) <= tituloMaxW) {
+              lineas[lineas.length - 1] = prueba;
+            } else {
+              lineas.push(palabra);
+            }
+          }
+          const horasTxt = cur.horas ? `(${formatHoras(cur.horas)} h)` : '';
+          const horasW = horasTxt ? font.widthOfTextAtSize(horasTxt, 9) : 0;
+          const ultimaW = fontBold.widthOfTextAtSize(lineas[lineas.length - 1] || '', 9);
+          const horasEnLineaNueva = horasTxt !== '' && ultimaW + 4 + horasW > tituloMaxW;
+          const totalLineas = lineas.length + (horasEnLineaNueva ? 1 : 0);
+
+          checkNewPage(ctx, 13 * totalLineas + 1);
           ctx.page.drawText(cur.fecha_inicio, { x: MARGIN_LEFT, y: ctx.y, size: 9, font, color: BLACK });
           ctx.page.drawText(cur.institucion, { x: MARGIN_LEFT + 100, y: ctx.y, size: 9, font, color: BLACK });
-          ctx.page.drawText(cur.titulo, { x: MARGIN_LEFT + 240, y: ctx.y, size: 9, font: fontBold, color: BLACK });
-          if (cur.horas) {
-            const tituloW = fontBold.widthOfTextAtSize(cur.titulo, 9);
-            ctx.page.drawText(`(${formatHoras(cur.horas)} h)`, { x: MARGIN_LEFT + 240 + tituloW + 4, y: ctx.y, size: 9, font, color: GRAY });
+          lineas.forEach((linea, i) => {
+            ctx.page.drawText(linea, { x: tituloX, y: ctx.y - 13 * i, size: 9, font: fontBold, color: BLACK });
+          });
+          if (horasTxt) {
+            const fila = horasEnLineaNueva ? lineas.length : lineas.length - 1;
+            const x = horasEnLineaNueva ? tituloX : tituloX + ultimaW + 4;
+            ctx.page.drawText(horasTxt, { x, y: ctx.y - 13 * fila, size: 9, font, color: GRAY });
           }
-          ctx.y -= 13;
+          ctx.y -= 13 * totalLineas;
         }
       }
     }
