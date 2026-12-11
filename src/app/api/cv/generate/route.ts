@@ -383,8 +383,32 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
           if (contentType.includes('pdf')) {
             const sourceDoc = await PDFDocument.load(buffer);
-            const pages = await doc.copyPages(sourceDoc, sourceDoc.getPageIndices());
- for (const page of pages) { doc.addPage(page); }
+            for (const idx of sourceDoc.getPageIndices()) {
+              const srcPage = sourceDoc.getPage(idx);
+              const { width: sw, height: sh } = srcPage.getSize();
+              const largo = Math.max(sw, sh);
+              const corto = Math.min(sw, sh);
+              // Tamaño A4/carta (con tolerancia): se copia tal cual y conserva sus enlaces
+              const tamanoNormal = largo <= PAGE_HEIGHT * 1.15 && corto <= PAGE_WIDTH * 1.15 && largo >= PAGE_HEIGHT * 0.6;
+              if (tamanoNormal) {
+                const [copiada] = await doc.copyPages(sourceDoc, [idx]);
+                doc.addPage(copiada);
+              } else {
+                // Página fuera de tamaño (p. ej. escaneo de 75x114 cm): se ajusta a una hoja A4
+                const embebida = await doc.embedPage(srcPage);
+                const horizontal = sw > sh;
+                const pw = horizontal ? PAGE_HEIGHT : PAGE_WIDTH;
+                const ph = horizontal ? PAGE_WIDTH : PAGE_HEIGHT;
+                const escala = Math.min((pw - 36) / sw, (ph - 36) / sh);
+                const pagina = doc.addPage([pw, ph]);
+                pagina.drawPage(embebida, {
+                  x: (pw - sw * escala) / 2,
+                  y: (ph - sh * escala) / 2,
+                  width: sw * escala,
+                  height: sh * escala,
+                });
+              }
+            }
           } else if (contentType.includes('image')) {
             const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
             const image = contentType.includes('png')
