@@ -33,6 +33,8 @@ export interface Experiencia {
 export interface Reconocimiento {
   titulo: string
   url?: string
+  /** Constancia del reconocimiento; se adjunta al CV documentado */
+  archivo_url?: string
 }
 
 export interface Educacion {

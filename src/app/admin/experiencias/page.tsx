@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import type { Experiencia } from '@/lib/types'
+import type { Experiencia, Reconocimiento } from '@/lib/types'
 import { Plus, Trash2, Edit2, Eye, EyeOff, Save, X, Upload, FileText } from 'lucide-react'
 
 interface CargoForm {
@@ -14,10 +14,14 @@ interface CargoForm {
   logros: string
   reconocimientos: string
   proyectos: string
+  /** Constancias ya subidas, por título del reconocimiento (se conservan al editar) */
+  recArchivos: Record<string, string>
 }
 
+type CargoTextField = Exclude<keyof CargoForm, 'id' | 'recArchivos'>
+
 function emptyCargoForm(): CargoForm {
-  return { fecha_inicio: '', fecha_fin: 'Actualidad', cargo: '', funciones: '', logros: '', reconocimientos: '', proyectos: '' }
+  return { fecha_inicio: '', fecha_fin: 'Actualidad', cargo: '', funciones: '', logros: '', reconocimientos: '', proyectos: '', recArchivos: {} }
 }
 
 export default function ExperienciasPage() {
@@ -73,14 +77,19 @@ export default function ExperienciasPage() {
       cargo: exp.cargo,
       funciones: Array.isArray(exp.funciones) ? exp.funciones.join('\n') : '',
       logros: Array.isArray(exp.logros) ? exp.logros.join('\n') : '',
-      reconocimientos: Array.isArray(exp.reconocimientos) ? exp.reconocimientos.map((r: { titulo: string; url?: string }) => r.url ? r.titulo + ' - ' + r.url : r.titulo).join('\n') : '',
+      reconocimientos: Array.isArray(exp.reconocimientos) ? exp.reconocimientos.map((r: Reconocimiento) => r.url ? r.titulo + ' - ' + r.url : r.titulo).join('\n') : '',
       proyectos: Array.isArray(exp.proyectos) ? exp.proyectos.join('\n') : '',
+      recArchivos: Object.fromEntries(
+        (Array.isArray(exp.reconocimientos) ? exp.reconocimientos : [])
+          .filter((r: Reconocimiento) => r.archivo_url)
+          .map((r: Reconocimiento) => [r.titulo, r.archivo_url as string])
+      ),
     })))
     setEditingInstitucion(inst)
     setShowForm(true)
   }
 
-  function updateCargo(index: number, field: keyof CargoForm, value: string) {
+  function updateCargo(index: number, field: CargoTextField, value: string) {
     setCargos((prev) => prev.map((c, i) => i === index ? { ...c, [field]: value } : c))
   }
 
@@ -114,7 +123,10 @@ export default function ExperienciasPage() {
       const proyectosArr = c.proyectos.split('\n').filter((p) => p.trim())
       const reconocimientosArr = c.reconocimientos.split('\n').filter((r) => r.trim()).map((r) => {
         const parts = r.split(' - ')
-        return parts.length > 1 ? { titulo: parts[0].trim(), url: parts.slice(1).join(' - ').trim() } : { titulo: r.trim() }
+        const rec: Reconocimiento = parts.length > 1 ? { titulo: parts[0].trim(), url: parts.slice(1).join(' - ').trim() } : { titulo: r.trim() }
+        // Conservar la constancia ya subida si el título no cambió
+        if (c.recArchivos[rec.titulo]) rec.archivo_url = c.recArchivos[rec.titulo]
+        return rec
       })
 
       const record = {
@@ -170,6 +182,28 @@ export default function ExperienciasPage() {
     if (!error) {
       const { data: urlData } = supabase.storage.from('archivos').getPublicUrl(filePath)
       await supabase.from('experiencias').update({ archivo_url: urlData.publicUrl }).eq('id', expId)
+      await loadExperiencias()
+    } else {
+      alert('Error al subir archivo: ' + error.message)
+    }
+    setUploading(false)
+  }
+
+  /** Sube la constancia de un reconocimiento y la guarda dentro de ese reconocimiento */
+  async function handleRecFileUpload(exp: Experiencia, index: number, file: File) {
+    const recs = Array.isArray(exp.reconocimientos) ? [...exp.reconocimientos] : []
+    if (!recs[index]) return
+    setUploading(true)
+    const ext = file.name.split('.').pop()
+    const filePath = `experiencias/reconocimientos/${exp.id}_${index}_${Date.now()}.${ext}`
+
+    const { error } = await supabase.storage.from('archivos').upload(filePath, file, { upsert: true })
+
+    if (!error) {
+      const { data: urlData } = supabase.storage.from('archivos').getPublicUrl(filePath)
+      recs[index] = { ...recs[index], archivo_url: urlData.publicUrl }
+      const { error: updError } = await supabase.from('experiencias').update({ reconocimientos: recs }).eq('id', exp.id)
+      if (updError) alert('Error al guardar la constancia: ' + updError.message)
       await loadExperiencias()
     } else {
       alert('Error al subir archivo: ' + error.message)
@@ -334,6 +368,27 @@ export default function ExperienciasPage() {
                         </div>
                         <p className="font-medium text-gray-800 text-sm">{exp.cargo}</p>
                         <p className="text-xs text-gray-500 mt-0.5">{Array.isArray(exp.funciones) ? exp.funciones.length : 0} funciones</p>
+                        {Array.isArray(exp.reconocimientos) && exp.reconocimientos.length > 0 && (
+                          <ul className="mt-2 space-y-1">
+                            {exp.reconocimientos.map((rec, i) => (
+                              <li key={i} className="flex items-center gap-2 text-xs text-gray-600">
+                                <span className="text-purple-600">★</span>
+                                <span className="flex-1">{rec.titulo}</span>
+                                {rec.archivo_url ? (
+                                  <a href={rec.archivo_url} target="_blank" rel="noopener noreferrer" className="text-green-600 bg-green-50 px-2 py-0.5 rounded flex items-center gap-1" title="Ver constancia">
+                                    <FileText size={12} /> Constancia
+                                  </a>
+                                ) : (
+                                  <span className="text-gray-400">Sin constancia</span>
+                                )}
+                                <label className={`p-1 hover:bg-blue-50 rounded cursor-pointer ${uploading ? 'opacity-50' : ''}`} title="Subir constancia del reconocimiento">
+                                  <Upload size={12} className="text-blue-500" />
+                                  <input type="file" accept=".pdf,.jpg,.jpeg,.png" className="hidden" disabled={uploading} onChange={(e) => { if (e.target.files?.[0]) handleRecFileUpload(exp, i, e.target.files[0]) }} />
+                                </label>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                       <div className="flex items-center gap-1">
                         <label className={`p-1.5 hover:bg-blue-50 rounded cursor-pointer ${uploading ? 'opacity-50' : ''}`} title="Subir sustento">

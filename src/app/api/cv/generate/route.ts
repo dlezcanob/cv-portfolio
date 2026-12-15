@@ -359,6 +359,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         for (const e of experiencias) {
           const url = usarTachado && e.archivo_tachado_url ? e.archivo_tachado_url : e.archivo_url;
           if (url) archivos.push({ url });
+          // Constancias de reconocimientos, justo después del sustento de la experiencia
+          const recs = Array.isArray(e.reconocimientos) ? (e.reconocimientos as { archivo_url?: string }[]) : [];
+          for (const r of recs) {
+            if (r.archivo_url) archivos.push({ url: r.archivo_url });
+          }
         }
       }
       if (educacion) {
